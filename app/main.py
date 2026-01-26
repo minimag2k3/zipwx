@@ -110,10 +110,17 @@ def ingest_once(db: Session = Depends(get_db)):
             continue
 
         # Avoid duplicates by checking unique constraint target
-        exists = db.execute(
+        existing_id = db.execute(
             select(Observation.id).where(Observation.station_id == sid, Observation.observed_at == obs["observed_at"])
         ).scalar_one_or_none()
-        if exists:
+
+        if existing_id:
+            # Backfill new fields on the existing row if needed
+            row = db.get(Observation, existing_id)
+            if row:
+                row.wind_dir_deg = row.wind_dir_deg if row.wind_dir_deg is not None else obs.get("wind_dir_deg")
+                row.condition_text = row.condition_text if row.condition_text else obs.get("condition_text")
+                row.condition_icon = row.condition_icon if row.condition_icon else obs.get("condition_icon")
             continue
 
         db.add(Observation(
