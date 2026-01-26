@@ -54,6 +54,10 @@ class Observation(Base):
     pressure_hpa: Mapped[float] = mapped_column(Float, nullable=True)
     precip_mm: Mapped[float] = mapped_column(Float, nullable=True)
     humidity_pct: Mapped[float] = mapped_column(Float, nullable=True)
+    wind_dir_deg: Mapped[float] = mapped_column(Float, nullable=True)
+    condition_text: Mapped[str] = mapped_column(Text, nullable=True)
+    condition_icon: Mapped[str] = mapped_column(Text, nullable=True)
+
 
     raw_json: Mapped[str] = mapped_column(Text, nullable=True)
 

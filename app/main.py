@@ -128,6 +128,9 @@ def ingest_once(db: Session = Depends(get_db)):
             precip_mm=obs.get("precip_mm"),
             humidity_pct=obs.get("humidity_pct"),
             raw_json=obs.get("raw_json"),
+            wind_dir_deg=obs.get("wind_dir_deg"),
+            condition_text=obs.get("condition_text"),
+            condition_icon=obs.get("condition_icon"),
         ))
         inserted += 1
 

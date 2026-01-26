@@ -79,4 +79,7 @@ def get_latest_observation(station_id: str) -> dict | None:
         "precip_mm": val("precipitationLastHour"),
         "humidity_pct": val("relativeHumidity"),
         "raw_json": json.dumps(props) if props else None,
+        "wind_dir_deg": val("windDirection"),
+        "condition_text": props.get("textDescription"),
+        "condition_icon": props.get("icon"),
     }
