@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 from app.db import get_db
 from app.models import Base, ZipLocation, Station, ZipStationMap, Observation
-from app.zipgeo import zip_to_latlon
+from app.zipgeo import zip_to_geo
 from app.nws import get_nearby_stations, haversine_km, get_latest_observation
 
 app = FastAPI(title="zipwx")
@@ -34,13 +34,18 @@ def discover(db: Session = Depends(get_db)):
     mappings_created = 0
 
     for z in zips:
-        lat, lon = zip_to_latlon(z)
+        lat, lon, city, state = zip_to_geo(z)
 
         existing = db.get(ZipLocation, z)
         if not existing:
-            db.add(ZipLocation(zip=z, lat=lat, lon=lon))
+            db.add(ZipLocation(zip=z, lat=lat, lon=lon, city=city, state=state))
             zip_locations_created += 1
             db.flush()
+        else:
+            existing.lat = lat
+            existing.lon = lon
+            existing.city = city
+            existing.state = state
 
         nearby = get_nearby_stations(lat, lon, limit=max(10, stations_per_zip * 3))
 

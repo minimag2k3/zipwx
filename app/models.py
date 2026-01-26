@@ -10,6 +10,9 @@ class ZipLocation(Base):
     zip: Mapped[str] = mapped_column(String(10), primary_key=True)
     lat: Mapped[float] = mapped_column(Float, nullable=False)
     lon: Mapped[float] = mapped_column(Float, nullable=False)
+    city: Mapped[str] = mapped_column(String(128), nullable=True)
+    state: Mapped[str] = mapped_column(String(16), nullable=True)
+
 
 class Station(Base):
     __tablename__ = "stations"
